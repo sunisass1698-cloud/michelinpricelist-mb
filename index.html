@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบราคายางมอเตอร์ไซค์มิชลิน - Megaparts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --michelin-blue: #002f6c;
+            --michelin-yellow: #fce300;
+            --text-dark: #2d3748;
+            --bg-light: #f7fafc;
+            --border-color: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); padding-bottom: 50px; }
+
+        /* ปรับปรุงส่วน Header ให้แสดงโลโก้บนมือถือได้พอดีและชัดเจน */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 8px;
+        }
+        .logo-left { display: flex; align-items: center; justify-content: flex-start; flex: 0 0 auto; }
+        .logo-left img { height: 32px; width: auto; object-fit: contain; }
+        
+        .header-title { text-align: center; flex: 1; min-width: 0; }
+        .header-title h1 {
+            font-size: 0.85rem;
+            color: var(--michelin-blue);
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: normal;
+        }
+        
+        .logo-right { display: flex; align-items: center; justify-content: flex-end; flex: 0 0 auto; }
+        .logo-right img { height: 35px; width: auto; object-fit: contain; border-radius: 4px; }
+
+        .container { max-width: 100%; margin: 12px auto; padding: 0 6px; }
+
+        .filter-section {
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 12px;
+            border-left: 5px solid var(--michelin-blue);
+        }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.75rem; font-weight: 500; color: #4a5568; }
+        .form-control { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.8rem; outline: none; transition: all 0.2s; width: 100%; }
+        .form-control:focus { border-color: var(--michelin-blue); }
+
+        .type-filter-section {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .type-filter-label { font-size: 0.75rem; font-weight: 600; color: #4a5568; }
+        .type-btn {
+            padding: 5px 12px;
+            border: 2px solid var(--michelin-blue);
+            border-radius: 25px;
+            background: white;
+            color: var(--michelin-blue);
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .type-btn.all-btn:hover, .type-btn.all-btn.active { background: var(--michelin-blue); border-color: var(--michelin-blue); color: white; }
+        .type-btn.commuting-btn:hover, .type-btn.commuting-btn.active { background: #2b6cb0; border-color: #2b6cb0; color: white; }
+        .type-btn.leisure-btn:hover, .type-btn.leisure-btn.active { background: #276749; border-color: #276749; color: white; }
+
+        .range-block {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .range-header-container {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .range-image-box {
+            flex: 0 0 auto;
+            max-width: 100%;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            min-height: 110px;
+        }
+        .range-image-box img { max-width: 100%; max-height: 120px; object-fit: contain; }
+        
+        .range-image-placeholder {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+            padding: 12px;
+        }
+        .range-image-placeholder span {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--michelin-blue);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .range-info-box { padding: 10px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+        .range-title { font-size: 1.1rem; font-weight: 700; color: var(--michelin-blue); border-bottom: 3px solid var(--michelin-yellow); display: inline-block; padding-bottom: 2px; width: fit-content; }
+
+        .table-responsive { overflow-x: hidden; width: 100%; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.72rem; min-width: 100%; table-layout: fixed; }
+        th { background-color: #f8fafc; color: #4a5568; font-weight: 600; padding: 6px 1px; border-bottom: 2px solid var(--border-color); text-align: center; }
+        td { padding: 7px 1px; border-bottom: 1px solid var(--border-color); color: var(--text-dark); word-break: break-word; white-space: normal; }
+        tr:hover td { background-color: #f8fafc; }
+        
+        th:nth-child(1), td:nth-child(1) { width: 14%; text-align: center; }
+        th:nth-child(2), td:nth-child(2) { width: 30%; text-align: left; font-size: 0.68rem; font-weight: 600; }
+        th:nth-child(3), td:nth-child(3) { width: 13%; text-align: center; }
+        th:nth-child(4), td:nth-child(4) { width: 11%; text-align: center; }
+        th:nth-child(5), td:nth-child(5) { width: 10%; text-align: right; }
+        th:nth-child(6), td:nth-child(6) { width: 12%; text-align: right; }
+        th:nth-child(7), td:nth-child(7) { width: 10%; text-align: right; }
+
+        .badge { padding: 2px 3px; border-radius: 4px; font-size: 0.62rem; font-weight: 500; text-align: center; display: inline-block; }
+        .badge-front { background-color: #ebf8ff; color: #2b6cb0; }
+        .badge-rear { background-color: #feebc8; color: #c05621; }
+        .badge-fr { background-color: #e6fffa; color: #234e52; }
+        .badge-tl { background-color: #edf2f7; color: #4a5568; border: 1px solid #cbd5e0; }
+
+        .price-retail { color: #718096; }
+        .price-online { color: #dd6b20; font-weight: 600; }
+        .price-wholesale { color: #38a169; font-weight: 700; }
+
+        .no-results { text-align: center; padding: 40px; background: white; border-radius: 12px; font-size: 1rem; color: #718096; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-left">
+        <img src="michelin logo.png" alt="Michelin Logo" onerror="this.src='https://moto-assets.michelinmedia.com/michelin-logo.svg'">
+    </div>
+    <div class="header-title">
+        <h1>ใบราคายางมอเตอร์ไซค์มิชลิน</h1>
+    </div>
+    <div class="logo-right">
+        <img src="megaparts logo.jpg" alt="Megaparts Logo">
+    </div>
+</header>
+
+<div class="container">
+    <div class="filter-section">
+        <div class="form-group">
+            <label><i class="fa-solid fa-magnifying-glass"></i> ค้นหาขนาดยาง (เช่น 90/90, 120/70)</label>
+            <input type="text" id="searchDim" class="form-control" placeholder="พิมพ์ขนาดยางที่ต้องการเพื่อกรองข้อมูล...">
+        </div>
+    </div>
+
+    <div class="type-filter-section">
+        <span class="type-filter-label">ตัวกรองการใช้งาน:</span>
+        <button class="type-btn all-btn active" onclick="filterType('all')">ทั้งหมด</button>
+        <button class="type-btn commuting-btn" onclick="filterType('commuting')"><i class="fa-solid fa-motorcycle"></i> Commuting</button>
+        <button class="type-btn leisure-btn" onclick="filterType('leisure')"><i class="fa-solid fa-gauge-high"></i> Leisure</button>
+    </div>
+
+    <div id="content"></div>
+    <div id="noResults" class="no-results">
+        <i class="fa-solid fa-circle-xmark" style="font-size:2rem;color:#e53e3e;margin-bottom:10px;display:block;"></i>
+        ไม่พบข้อมูลยางที่ค้นหา
+    </div>
+</div>
+
+<script>
+var tireData = [
+    {
+        range: "ANAKEE STREET",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4quotb4rgpo9rny/mo-115_tire_michelin_anakee-street_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "655113", dim: "80/80 - 14 M/C 43P", pos: "f/r", tt: "TL", retail: 880, online: 910, wholesale: 800 },
+            { cai: "829500", dim: "80/80 - 16 M/C 45S", pos: "f/r", tt: "TL", retail: 1240, online: 1290, wholesale: 1140 },
+            { cai: "524918", dim: "80/80 - 17 M/C 46P", pos: "f/r", tt: "TL", retail: 1000, online: 1050, wholesale: 920 },
+            { cai: "224770", dim: "80/90 - 14 M/C 46P", pos: "f/r", tt: "TL", retail: 940, online: 980, wholesale: 860 },
+            { cai: "776362", dim: "90/80 - 14 M/C 49P", pos: "f/r", tt: "TL", retail: 1080, online: 1130, wholesale: 990 },
+            { cai: "557348", dim: "90/90 - 14 M/C 52P", pos: "f/r", tt: "TL", retail: 1210, online: 1260, wholesale: 1110 },
+            { cai: "394877", dim: "100/90 - 14 M/C 57P", pos: "f/r", tt: "TL", retail: 1470, online: 1530, wholesale: 1350 },
+            { cai: "551275", dim: "2.25 - 17 38P", pos: "f/r", tt: "TT", retail: 640, online: 670, wholesale: 590 },
+            { cai: "888636", dim: "2.50 - 17 43P", pos: "f/r", tt: "TT", retail: 750, online: 780, wholesale: 690 },
+            { cai: "272099", dim: "60/90 - 17 M/C 36S", pos: "f/r", tt: "TL", retail: 840, online: 880, wholesale: 770 },
+            { cai: "115456", dim: "70/90 - 17 M/C 43S", pos: "f/r", tt: "TL", retail: 1010, online: 1050, wholesale: 920 },
+            { cai: "114138", dim: "80/90 - 17 M/C 50S", pos: "f/r", tt: "TL", retail: 1210, online: 1260, wholesale: 1110 }
+        ]
+    },
+    {
+        range: "CITY EXTRA",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xr8id3w49w/fiche-pneus_city-extra_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "945196", dim: "120/70 - 10 54S", pos: "f/r", tt: "TL", retail: 1270, online: 1320, wholesale: 1160 },
+            { cai: "667104", dim: "130/70 - 10 62S", pos: "f/r", tt: "TL", retail: 1330, online: 1390, wholesale: 1220 },
+            { cai: "155986", dim: "110/70 - 11 45L", pos: "front", tt: "TL", retail: 1320, online: 1380, wholesale: 1210 },
+            { cai: "124706", dim: "110/70 - 12 47P", pos: "f/r", tt: "TL", retail: 1330, online: 1390, wholesale: 1220 },
+            { cai: "450893", dim: "120/70 - 12 58P", pos: "f/r", tt: "TL", retail: 1420, online: 1480, wholesale: 1300 },
+            { cai: "818440", dim: "130/70 - 12 62P", pos: "f/r", tt: "TL", retail: 1530, online: 1600, wholesale: 1400 },
+            { cai: "543789", dim: "110/70 - 13 M/C 48S", pos: "f/r", tt: "TL", retail: 1470, online: 1530, wholesale: 1350 },
+            { cai: "675308", dim: "120/70 - 13 M/C 53S", pos: "f/r", tt: "TL", retail: 1610, online: 1680, wholesale: 1470 },
+            { cai: "931215", dim: "130/70 - 13 M/C 63S", pos: "f/r", tt: "TL", retail: 1720, online: 1790, wholesale: 1570 },
+            { cai: "935400", dim: "140/70 - 13 M/C 61P", pos: "f/r", tt: "TL", retail: 1980, online: 2060, wholesale: 1810 },
+            { cai: "392031", dim: "70/90 - 14 M/C 40S", pos: "f/r", tt: "TL", retail: 930, online: 970, wholesale: 850 },
+            { cai: "869402", dim: "80/90 - 14 M/C 46S", pos: "f/r", tt: "TL", retail: 1040, online: 1090, wholesale: 950 },
+            { cai: "172054", dim: "90/90 - 14 M/C 52S", pos: "f/r", tt: "TL", retail: 1220, online: 1270, wholesale: 1110 },
+            { cai: "450912", dim: "100/90 - 14 M/C 57S", pos: "f/r", tt: "TL", retail: 1470, online: 1530, wholesale: 1350 },
+            { cai: "239104", dim: "110/80 - 14 M/C 59S", pos: "f/r", tt: "TL", retail: 1530, online: 1600, wholesale: 1400 },
+            { cai: "610293", dim: "120/70 - 14 M/C 61S", pos: "f/r", tt: "TL", retail: 1640, online: 1710, wholesale: 1500 },
+            { cai: "502914", dim: "140/70 - 14 M/C 68S", pos: "f/r", tt: "TL", retail: 1960, online: 2040, wholesale: 1790 },
+            { cai: "771029", dim: "60/90 - 17 M/C 36S", pos: "f/r", tt: "TL", retail: 840, online: 880, wholesale: 770 },
+            { cai: "310492", dim: "70/90 - 17 M/C 43S", pos: "f/r", tt: "TL", retail: 1010, online: 1050, wholesale: 920 },
+            { cai: "902184", dim: "80/90 - 17 M/C 50S", pos: "f/r", tt: "TL", retail: 1210, online: 1260, wholesale: 1110 }
+        ]
+    },
+    {
+        range: "CITY GRIP 2",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xr8idg4w4w/fiche-pneus_city-grip-2_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "602283", dim: "110/70 - 12 M/C 47S", pos: "f/r", tt: "TL", retail: 1420, online: 1480, wholesale: 1300 },
+            { cai: "374229", dim: "120/70 - 12 M/C 58S", pos: "f/r", tt: "TL", retail: 1530, online: 1600, wholesale: 1400 },
+            { cai: "542301", dim: "130/70 - 12 M/C 62S", pos: "f/r", tt: "TL", retail: 1640, online: 1710, wholesale: 1500 },
+            { cai: "112449", dim: "110/70 - 13 M/C 48S", pos: "f/r", tt: "TL", retail: 1590, online: 1660, wholesale: 1450 },
+            { cai: "891042", dim: "130/70 - 13 M/C 63P", pos: "f/r", tt: "TL", retail: 1820, online: 1900, wholesale: 1660 }
+        ]
+    },
+    {
+        range: "PILOT STREET 2",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xr8id94w4w/fiche-pneus_pilot-street-2_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "538059", dim: "90/90 - 10 50B", pos: "f/r", tt: "TL", retail: 1010, online: 1050, wholesale: 920 },
+            { cai: "277638", dim: "100/90 - 10 56M", pos: "f/r", tt: "TL", retail: 1150, online: 1190, wholesale: 1040 },
+            { cai: "591969", dim: "3.50 - 10 59J", pos: "f/r", tt: "TL", retail: 1120, online: 1160, wholesale: 1020 },
+            { cai: "410294", dim: "70/90 - 14 M/C 40S", pos: "f/r", tt: "TL", retail: 970, online: 1010, wholesale: 880 },
+            { cai: "102948", dim: "80/90 - 14 M/C 46S", pos: "f/r", tt: "TL", retail: 1080, online: 1130, wholesale: 990 },
+            { cai: "592014", dim: "90/90 - 14 M/C 52S", pos: "f/r", tt: "TL", retail: 1270, online: 1320, wholesale: 1160 },
+            { cai: "115599", dim: "80/90 - 16 M/C 48S", pos: "f/r", tt: "TL", retail: 1410, online: 1470, wholesale: 1290 },
+            { cai: "340192", dim: "70/90 - 17 M/C 43S", pos: "f/r", tt: "TL", retail: 1060, online: 1110, wholesale: 970 },
+            { cai: "720194", dim: "80/90 - 17 M/C 50S", pos: "f/r", tt: "TL", retail: 1290, online: 1350, wholesale: 1180 }
+        ]
+    },
+    {
+        range: "PILOT MOTO GP",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xr8idmy4w4w/fiche-pneus_pilot-moto-gp_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "235478", dim: "90/80 - 14 M/C 49V", pos: "f/r", tt: "TL", retail: 1340, online: 1400, wholesale: 1220 },
+            { cai: "110294", dim: "100/80 - 14 M/C 48S", pos: "f/r", tt: "TL", retail: 1560, online: 1630, wholesale: 1420 },
+            { cai: "882194", dim: "90/80 - 17 M/C 46S", pos: "f/r", tt: "TL", retail: 1540, online: 1610, wholesale: 1410 }
+        ]
+    },
+    {
+        range: "S1",
+        type: "commuting",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xr8i19y4e3k94w/fiche-pneus_s1_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "601859", dim: "80/90 - 10 44J", pos: "f/r", tt: "TL/TT", retail: 1160, online: 1210, wholesale: 1050 },
+            { cai: "104720", dim: "90/90 - 10 50J", pos: "f/r", tt: "TL/TT", retail: 1150, online: 1190, wholesale: 1040 },
+            { cai: "534454", dim: "100/80 - 10 53L", pos: "f/r", tt: "TL/TT", retail: 1180, online: 1230, wholesale: 1070 },
+            { cai: "104697", dim: "100/90 - 10 56J", pos: "f/r", tt: "TL/TT", retail: 1280, online: 1340, wholesale: 1160 }
+        ]
+    },
+    {
+        range: "ANAKEE 3",
+        type: "leisure",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xohs3wjrbbcwmr/mo-5_tire_michelin_anakee-3_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "118941", dim: "90/90 - 21 M/C 54V", pos: "front", tt: "TL/TT", retail: 4360, online: 4580, wholesale: 3710 },
+            { cai: "587206", dim: "150/70 R 17 M/C 69V", pos: "rear", tt: "TL/TT", retail: 6410, online: 6730, wholesale: 5450 }
+        ]
+    },
+    {
+        range: "ANAKEE ADVENTURE",
+        type: "leisure",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4x8t3nqx9pfca5w/mo-89_tire_michelin_anakee-adventure_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "294501", dim: "90/90 - 21 M/C 54V", pos: "front", tt: "TL/TT", retail: 4150, online: 4360, wholesale: 3530 }
+        ]
+    },
+    {
+        range: "PILOT ROAD 4 SCOOTER",
+        type: "leisure",
+        img: "", 
+        items: [
+            { cai: "818445", dim: "120/70 R 14 M/C 55H", pos: "front", tt: "TL", retail: 4400, online: 4600, wholesale: 4010 },
+            { cai: "510940", dim: "160/60 R 14 M/C 65H", pos: "rear", tt: "TL", retail: 5070, online: 5290, wholesale: 4620 },
+            { cai: "620409", dim: "160/60 R 15 M/C 67H", pos: "rear", tt: "TL", retail: 5720, online: 5970, wholesale: 5220 }
+        ]
+    },
+    {
+        range: "ROAD 6 / ROAD 6 GT",
+        type: "leisure",
+        img: "https://dxm.contentcenter.michelin.com/api/wedia/dam/transform/b98rpyxf61b4xog3mqwrd3k94w/mo-118_tire_michelin_road-6_ww_set_a_main_1-30_nopad.webp?t=resize&height=500",
+        items: [
+            { cai: "450914", dim: "120/70 ZR 17 M/C (58W)", pos: "front", tt: "TL", retail: 5690, online: 5980, wholesale: 4840 },
+            { cai: "110293", dim: "160/60 ZR 17 M/C (69W)", pos: "rear", tt: "TL", retail: 7240, online: 7610, wholesale: 6160 },
+            { cai: "819440", dim: "180/55 ZR 17 M/C (73W)", pos: "rear", tt: "TL", retail: 7930, online: 8330, wholesale: 6740 }
+        ]
+    },
+    {
+        range: "ANAKEE ROAD",
+        type: "leisure",
+        img: "", 
+        items: [
+            { cai: "114921", dim: "90/90 - 21 M/C 54V", pos: "front", tt: "TL/TT", retail: 4460, online: 4690, wholesale: 3800 },
+            { cai: "454924", dim: "120/70 R 19 M/C 60V", pos: "front", tt: "TL/TT", retail: 6090, online: 6390, wholesale: 5180 },
+            { cai: "167820", dim: "170/60 R 17 M/C 72V", pos: "rear", tt: "TL/TT", retail: 7460, online: 7830, wholesale: 6340 },
+            { cai: "598382", dim: "110/80 R 19 M/C 59V", pos: "front", tt: "TL/TT", retail: 5900, online: 6200, wholesale: 5020 },
+            { cai: "64845", dim: "150/70 R 18 M/C 70V", pos: "rear", tt: "TL/TT", retail: 7350, online: 7720, wholesale: 6250 }
+        ]
+    },
+    {
+        range: "ANAKEE ADVENTURE 2",
+        type: "leisure",
+        img: "",
+        items: [
+            { cai: "662329", dim: "90/90 - 21 M/C 54V", pos: "rear", tt: "TL/TT", retail: 4460, online: 4690, wholesale: 3800 }
+        ]
+    }
+];
+
+var currentType = 'all';
+
+function renderData() {
+    var searchVal = document.getElementById('searchDim').value.toLowerCase().trim();
+    var contentDiv = document.getElementById('content');
+    contentDiv.innerHTML = '';
+    
+    var hasResults = false;
+
+    for (var i = 0; i < tireData.length; i++) {
+        var rangeBlock = tireData[i];
+        
+        if (currentType !== 'all' && rangeBlock.type !== currentType) {
+            continue;
+        }
+
+        var filteredItems = rangeBlock.items.filter(function(item) {
+            return item.dim.toLowerCase().includes(searchVal);
+        });
+
+        if (filteredItems.length === 0) {
+            continue;
+        }
+
+        hasResults = true;
+
+        var block = document.createElement('div');
+        block.className = 'range-block';
+
+        var headerCont = document.createElement('div');
+        headerCont.className = 'range-header-container';
+
+        if (rangeBlock.img && rangeBlock.img !== "") {
+            var imgBox = document.createElement('div');
+            imgBox.className = 'range-image-box';
+            var img = document.createElement('img');
+            img.src = rangeBlock.img;
+            img.alt = rangeBlock.range;
+            imgBox.appendChild(img);
+            headerCont.appendChild(imgBox);
+        } else {
+            var placeholder = document.createElement('div');
+            placeholder.className = 'range-image-placeholder';
+            placeholder.innerHTML = '<span>' + rangeBlock.range + '</span>';
+            headerCont.appendChild(placeholder);
+        }
+
+        var infoBox = document.createElement('div');
+        infoBox.className = 'range-info-box';
+        infoBox.innerHTML = '<div class="range-title">' + rangeBlock.range + '</div>';
+        headerCont.appendChild(infoBox);
+
+        var tableWrap = document.createElement('div');
+        tableWrap.className = 'table-responsive';
+        
+        var rowsHtml = '';
+        for (var j = 0; j < filteredItems.length; j++) {
+            var item = filteredItems[j];
+            var posClass = 'fr';
+            var posLabel = 'หน้า/หลัง';
+            if (item.pos.toLowerCase() === 'front') { posClass = 'front'; posLabel = 'ล้อหน้า'; }
+            else if (item.pos.toLowerCase() === 'rear') { posClass = 'rear'; posLabel = 'ล้อหลัง'; }
+            
+            rowsHtml += '<tr>' +
+                '<td style="color:#718096;font-weight:500;text-align:center;">' + item.cai + '</td>' +
+                '<td>' + item.dim + '</td>' +
+                '<td style="text-align:center;"><span class="badge badge-' + posClass + '">' + posLabel + '</span></td>' +
+                '<td style="text-align:center;"><span class="badge badge-tl">' + item.tt + '</span></td>' +
+                '<td style="text-align:right;" class="price-retail">฿' + item.retail.toLocaleString() + '</td>' +
+                '<td style="text-align:right;" class="price-online">฿' + item.online.toLocaleString() + '</td>' +
+                '<td style="text-align:right;" class="price-wholesale">฿' + item.wholesale.toLocaleString() + '</td>' +
+                '</tr>';
+        }
+
+        tableWrap.innerHTML = '<table>' +
+            '<thead>' +
+            '<tr>' +
+            '<th>CAI</th>' +
+            '<th>ขนาด/มิติยาง</th>' +
+            '<th>ล้อ</th>' +
+            '<th>ชนิด</th>' +
+            '<th>ปกติ</th>' +
+            '<th>ออนไลน์</th>' +
+            '<th>ส่ง</th>' +
+            '</tr>' +
+            '</thead>' +
+            '<tbody>' + rowsHtml + '</tbody></table>';
+
+        block.appendChild(headerCont);
+        block.appendChild(tableWrap);
+        contentDiv.appendChild(block);
+    }
+
+    if (hasResults) {
+        document.getElementById('noResults').style.display = 'none';
+    } else {
+        document.getElementById('noResults').style.display = 'block';
+    }
+}
+
+function filterType(type) {
+    currentType = type;
+    var buttons = document.querySelectorAll('.type-btn');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+    }
+    var activeBtn = document.querySelector('.' + type + '-btn');
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+    }
+    renderData();
+}
+
+document.getElementById('searchDim').addEventListener('input', renderData);
+
+// ดึงข้อมูลยางทั้งหมดขึ้นมาวาดแสดงผลทันทีโดยไม่ต้องคลิกปุ่มใดๆ
+renderData();
+</script>
+
+</body>
+</html>
